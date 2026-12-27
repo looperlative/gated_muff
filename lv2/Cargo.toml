@@ -1,0 +1,21 @@
+# Copyright (C) 2024-2026 Dave Mollen
+# From dm-BigMuff, https://github.com/davemollen/dm-BigMuff
+# Modified in 2026 for the LoopPad, Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+[package]
+name = "gated_muff"
+version = "0.1.0"
+authors = ["davemollen <davemollen@gmail.com>", "Looperlative"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+lv2 = { git = "https://github.com/davemollen/rust-lv2.git", branch = "master", features = [
+    "minimal_plugin",
+] }
+big_muff = { path = "../big_muff" }
+
+[lib]
+crate-type = ["cdylib"]

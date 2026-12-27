@@ -1,0 +1,16 @@
+# Copyright (C) 2024-2026 Dave Mollen
+# From dm-BigMuff, https://github.com/davemollen/dm-BigMuff
+# Modified in 2026 for the LoopPad, Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://looperlative.com/plugins/gated_muff>
+    a lv2:Plugin ;
+    lv2:binary <libgated_muff.so> ;
+    rdfs:seeAlso <gated_muff.ttl> .
+
+# Kept as a separate statement so a host that cannot parse the MOD vocabulary
+# still gets the plugin from the block above.
+<http://looperlative.com/plugins/gated_muff> rdfs:seeAlso <modgui.ttl> .

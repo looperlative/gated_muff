@@ -1,0 +1,105 @@
+# Copyright (C) 2024-2026 Dave Mollen
+# From dm-BigMuff, https://github.com/davemollen/dm-BigMuff
+# Modified in 2026 for the LoopPad, Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+
+<http://looperlative.com/plugins/gated_muff>
+    a lv2:Plugin, lv2:DistortionPlugin ;
+    lv2:project [
+        a doap:Project ;
+        doap:name "Looperlative Gated Muff LV2 Plugin" ;
+        doap:maintainer [
+            a foaf:Organization ;
+            foaf:name "Looperlative Audio Products" ;
+            foaf:homepage <http://looperlative.com/> ;
+        ] ;
+    ] ;
+
+    doap:name "Looperlative Gated Muff" ;
+    doap:license <http://usefulinc.com/doap/licenses/gpl> ;
+    doap:developer [
+        foaf:name "Dave Mollen" ;
+        foaf:homepage <https://github.com/davemollen/dm-BigMuff> ;
+    ] ;
+    rdfs:comment """
+A fuzz effect modeled after the Electro-Harmonix Op-Amp Big Muff Pi(*), with a
+noise gate. Fork of Dave Mollen's dm-BigMuff.
+
+The gate listens to the clean input and mutes the fuzz output between notes.
+Gate sets the threshold; fully down (-80 dB) turns the gate off. Release is how
+long the gate takes to fade the output by 60 dB once the input drops below it.
+
+(*) 'Electro-Harmonix Op-Amp Big Muff Pi is a trademark or trade name of another manufacturer and was used merely to identify the product whose sound was reviewed in the creation of this product. All other trademarks are the property of their respective holders.'
+""" ;
+
+    lv2:optionalFeature lv2:hardRTCapable ;
+
+    mod:brand "Looperlative" ;
+    mod:label "Gated Muff" ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "vol" ;
+        lv2:name "Vol" ;
+        lv2:default 0.5 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+    ] , [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "tone" ;
+        lv2:name "Tone" ;
+        lv2:default 0.5 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+    ] , [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "sustain" ;
+        lv2:name "Sustain" ;
+        lv2:default 0.5 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+    ] , [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 3 ;
+        lv2:symbol "gate" ;
+        lv2:name "Gate" ;
+        rdfs:comment "Gate threshold, measured on the clean input. -80 dB is off." ;
+        lv2:default -60.0 ;
+        lv2:minimum -80.0 ;
+        lv2:maximum -20.0 ;
+        units:unit units:db ;
+        lv2:scalePoint [ rdfs:label "Off" ; rdf:value -80.0 ] ;
+    ] , [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "release" ;
+        lv2:name "Release" ;
+        rdfs:comment "Time for the gate to fade the output by 60 dB once it closes." ;
+        lv2:default 80.0 ;
+        lv2:minimum 5.0 ;
+        lv2:maximum 500.0 ;
+        units:unit units:ms ;
+        lv2:portProperty pprops:logarithmic ;
+    ] , [
+        a lv2:AudioPort, lv2:InputPort ;
+        lv2:index 5 ;
+        lv2:symbol "in" ;
+        lv2:name "In" ;
+    ] , [
+        a lv2:AudioPort, lv2:OutputPort ;
+        lv2:index 6 ;
+        lv2:symbol "out" ;
+        lv2:name "Out" ;
+    ] .

@@ -1,0 +1,7 @@
+# Build products
+*.o
+*.so
+gated_muff.lv2/
+build-mod/
+build-test/
+*.tar.gz
