@@ -126,15 +126,57 @@ the pedal silently missing. It appears in `manifest.ttl` (twice),
 ## Building without the LoopPad system tree
 
 `make` and `build-mod.sh` borrow the Rust toolchain from the LoopPad system's
-own build tree, which is not public. With your own nightly Rust (tested with
-`nightly-2026-08-08`), build the plugin
-binary like this:
+own build tree, which is not public. You can use a public one instead. These
+steps were tested on Ubuntu 24.04.
+
+### Getting cargo
+
+Install `rustup`, then the nightly Rust this pedal is tested with. The ARM target
+is only needed for the ARM build below.
 
 ```sh
-cargo +nightly build --release --locked --manifest-path lv2/Cargo.toml
+sudo apt install make gcc lv2-dev git rustup
+rustup toolchain install nightly-2026-08-08 --profile minimal \
+    --no-self-update --target aarch64-unknown-linux-gnu
 ```
 
-The `Makefile` shows which files go into the finished LV2 bundle.
+If your system has no `rustup` package, get it from <https://rustup.rs>.
+
+The Makefile builds offline, so download the libraries once first:
+
+```sh
+cargo +nightly-2026-08-08 fetch --locked --manifest-path lv2/Cargo.toml
+cargo +nightly-2026-08-08 fetch --locked --manifest-path big_muff/Cargo.toml
+```
+
+### For an ordinary PC
+
+```sh
+make CARGO="cargo +nightly-2026-08-08" \
+    RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo"
+```
+
+The finished bundle is `gated_muff.lv2/`. `make test` and `make verify` take the
+same settings (`make verify` also needs `python3-lilv`).
+
+### For 64-bit ARM Linux
+
+Ubuntu's own ARM cross-compiler does the linking:
+
+```sh
+sudo apt install gcc-aarch64-linux-gnu
+export CARGO_BUILD_TARGET=aarch64-unknown-linux-gnu
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+make CARGO="cargo +nightly-2026-08-08" \
+    RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo" \
+    ARTIFACT=build-test/target/aarch64-unknown-linux-gnu/release/libgated_muff.so
+unset CARGO_BUILD_TARGET CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER
+```
+
+This replaces any PC build in `gated_muff.lv2/`. Copy that directory to
+`~/.lv2/` on the ARM computer. Built on Ubuntu 24.04, the plugin needs glibc
+2.33 or newer there. It has not been tried on a LoopPad; `build-mod.sh` is still
+the way to build for that.
 
 ## Credits
 
