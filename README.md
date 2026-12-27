@@ -161,7 +161,8 @@ added here.
 
 The plugin is built with
 [rust-lv2](https://github.com/davemollen/rust-lv2) (MIT or Apache-2.0), which
-cargo downloads; it is not part of this repository.
+cargo downloads. [`CREDITS.txt`](CREDITS.txt) lists the libraries inside the
+compiled plugin, and `licenses/` has their license texts.
 
 Electro-Harmonix Op-Amp Big Muff Pi is a trademark or trade name of another
 manufacturer and was used merely to identify the product whose sound was
