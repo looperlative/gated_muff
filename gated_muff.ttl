@@ -27,7 +27,7 @@
     doap:name "Looperlative Gated Muff" ;
     doap:license <http://usefulinc.com/doap/licenses/gpl> ;
     lv2:minorVersion 2 ;
-    lv2:microVersion 0 ;
+    lv2:microVersion 2 ;
     doap:developer [
         foaf:name "Dave Mollen" ;
         foaf:homepage <https://github.com/davemollen/dm-BigMuff> ;
@@ -53,6 +53,7 @@ long the gate takes to fade the output by 60 dB once the input drops below it.
         lv2:index 0 ;
         lv2:symbol "vol" ;
         lv2:name "Vol" ;
+        rdfs:comment "Output level." ;
         lv2:default 0.5 ;
         lv2:minimum 0.0 ;
         lv2:maximum 1.0 ;
@@ -61,6 +62,7 @@ long the gate takes to fade the output by 60 dB once the input drops below it.
         lv2:index 1 ;
         lv2:symbol "tone" ;
         lv2:name "Tone" ;
+        rdfs:comment "How bright the fuzz is: dark at 0, bright at 1." ;
         lv2:default 0.5 ;
         lv2:minimum 0.0 ;
         lv2:maximum 1.0 ;
@@ -69,6 +71,7 @@ long the gate takes to fade the output by 60 dB once the input drops below it.
         lv2:index 2 ;
         lv2:symbol "sustain" ;
         lv2:name "Sustain" ;
+        rdfs:comment "How much fuzz. More of it also makes notes ring longer." ;
         lv2:default 0.5 ;
         lv2:minimum 0.0 ;
         lv2:maximum 1.0 ;
