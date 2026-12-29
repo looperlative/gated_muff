@@ -13,10 +13,10 @@
 #   make clean
 #
 # The DSP opens with #![feature(portable_simd)], so it needs nightly Rust. The
-# toolchain is the one LoopPad_Jack2/plugins/build-plugins.sh bootstraps for the
+# toolchain is the one LoopPad_Unified/plugins/build-plugins.sh bootstraps for the
 # dm-* plugins; nothing is installed into ~/.rustup or ~/.cargo.
 
-LOOPPAD_ROOT ?= $(HOME)/Sources/LoopPad_Jack2
+LOOPPAD_ROOT ?= $(HOME)/Sources/LoopPad_Unified
 RUST_HOME = $(LOOPPAD_ROOT)/plugins/build/rust
 RUST_TOOLCHAIN = nightly-2026-08-08
 

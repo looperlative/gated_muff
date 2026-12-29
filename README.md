@@ -22,7 +22,7 @@ at maximum: **‑48.6 dBFS** of hiss once the note has stopped. With the gate at
 ## Where the code comes from
 
 Forked from dm-BigMuff at commit `9b3cef48` (23 Mar 2026), the same pin
-`LoopPad_Jack2/plugins/plugins.list` builds. The circuit model in `big_muff/` is
+`LoopPad_Unified/plugins/plugins.list` builds. The circuit model in `big_muff/` is
 upstream's, unchanged apart from added copyright notices; the additions are:
 
 - `big_muff/src/noise_gate.rs` — the gate, with its unit tests
@@ -33,7 +33,7 @@ upstream's, unchanged apart from added copyright notices; the additions are:
 To diff against upstream:
 
 ```sh
-git diff --no-index ~/Sources/LoopPad_Jack2/plugins/build/src/dm-BigMuff/big_muff big_muff
+git diff --no-index ~/Sources/LoopPad_Unified/plugins/build/src/dm-BigMuff/big_muff big_muff
 ```
 
 ## How the gate works
@@ -65,11 +65,11 @@ fuzz removes the amplified input noise and the noise the gain stages add.
 ## Building
 
 Both builds need nightly Rust (the DSP uses `portable_simd`). They borrow the
-toolchain that `~/Sources/LoopPad_Jack2/plugins/build-plugins.sh` bootstraps
+toolchain that `~/Sources/LoopPad_Unified/plugins/build-plugins.sh` bootstraps
 into `plugins/build/rust`, and its cargo registry already holds every
 dependency, so cargo runs `--offline --locked`. If that directory is missing,
 run `plugins/build-plugins.sh dm-BigMuff` once. Set `LOOPPAD_ROOT` if the tree is
-not at `~/Sources/LoopPad_Jack2`.
+not at `~/Sources/LoopPad_Unified`.
 
 ```sh
 make test      # noise-gate unit tests, plus upstream's

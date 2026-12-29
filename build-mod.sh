@@ -12,7 +12,7 @@
 # or replaced without reflashing, and it survives an A/B upgrade. It installs
 # next to dm-BigMuff, not over it: URI, bundle and .so name are all different.
 #
-# THE RUST TOOLCHAIN IS BORROWED from LoopPad_Jack2/plugins/build-plugins.sh,
+# THE RUST TOOLCHAIN IS BORROWED from LoopPad_Unified/plugins/build-plugins.sh,
 # which bootstraps a pinned nightly (the DSP needs portable_simd) with the
 # aarch64 target into plugins/build/rust, and whose cargo registry already holds
 # every crate this needs - so the build runs --offline. Run
@@ -28,8 +28,8 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-# Override if LoopPad_Jack2 lives elsewhere.
-LOOPPAD_ROOT="${LOOPPAD_ROOT:-${HOME}/Sources/LoopPad_Jack2}"
+# Override if LoopPad_Unified lives elsewhere.
+LOOPPAD_ROOT="${LOOPPAD_ROOT:-${HOME}/Sources/LoopPad_Unified}"
 OUT="${LOOPPAD_ROOT}/Buildroot/build/output"
 SYSROOT="${OUT}/staging"
 CC="${OUT}/host/bin/aarch64-buildroot-linux-gnu-gcc"
